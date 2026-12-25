@@ -14,3 +14,15 @@ To demo this code, download the dependencies and run the test script. We assume 
 `uv sync`
 ### Run the Code
 ``python turner_embedding.py your_dbn_dir --n 1000 --max_per_source 250 --cluster_split 0.2 --no_mask  --max_len 300 --out your_out_dir --n 2000 ``
+
+By default, the model uses all RNA-FM embedding dimensions, standardized using the training set. Set `--pcs 10` to use the 10 training-set PCA components instead. The default `W` prior scale is adjusted with the number of input dimensions to preserve the aggregate prior scale of the previous 10-PC model; `--w_sd` overrides it. Full-dimensional fits have more parameters and use a diagonal NUTS mass matrix; their detailed ArviZ plots for `W` are skipped when the embedding dimension exceeds 50.
+
+## Early Results
+### Calibration Improvements
+![Company Logo](src/turner/paper_data/calibration.png)
+
+### $W$ and $\mu$ Posterior
+Posterior results of the $W$ matrix shows that some information was gained from having RNA-FM embeddings
+![W moves](src/turner/paper_data/W_moved.png)
+$mu$ shrank in the posterior across all structural motifs.
+![mu moves](src/turner/paper_data/mu_moved.png)
